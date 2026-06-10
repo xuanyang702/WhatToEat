@@ -1,0 +1,56 @@
+.page {
+  min-height: 100vh;
+  padding: 40rpx 28rpx;
+}
+
+.hero {
+  padding: 40rpx;
+}
+
+.title {
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 14rpx;
+  color: #816956;
+  line-height: 1.7;
+}
+
+.code-label {
+  margin-top: 34rpx;
+  font-size: 24rpx;
+  color: #9f7d67;
+}
+
+.code {
+  margin-top: 12rpx;
+  font-size: 68rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+  color: #c85f36;
+}
+
+.meta {
+  margin-top: 10rpx;
+  color: #7d685a;
+}
+
+.primary,
+.secondary,
+.ghost {
+  margin-top: 30rpx;
+  border: 0;
+}
+
+.primary,
+.secondary {
+  background: #d96c3f;
+  color: #fff;
+}
+
+.ghost {
+  background: #fff;
+  color: #a05b38;
+}

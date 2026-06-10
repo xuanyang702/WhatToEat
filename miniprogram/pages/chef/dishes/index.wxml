@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="toolbar">
+    <view>
+      <view class="title">菜品管理</view>
+      <view class="desc">先上传菜品，再去“我的”里绑定小饭桌；绑定后别人才能看到你的菜单。</view>
+    </view>
+    <button class="create" bindtap="openCreate">新增菜品</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty">正在同步菜品...</view>
+  <view wx:elif="{{dishes.length===0}}" class="empty">还没有菜品，先创建第一道拿手菜吧。</view>
+  <view wx:else class="list">
+    <block wx:for="{{dishes}}" wx:key="_id">
+      <view class="dish card">
+        <image class="cover" src="{{item.image_url || '/assets/images/muffin.png'}}" mode="aspectFill"></image>
+        <view class="body">
+          <view class="row"><text class="name">{{item.name}}</text><text class="price">{{item.sweet_value}} 甜蜜值</text></view>
+          <view class="meta">库存 {{item.stock}} · {{item.is_active ? '已上架' : '已下架'}} · {{item.taste || '家常口味'}}</view>
+          <view class="desc">{{item.description || '今天的家常招牌。'}}</view>
+          <view class="actions">
+            <button data-id="{{item._id}}" bindtap="openEdit">编辑</button>
+            <button data-id="{{item._id}}" data-active="{{item.is_active}}" bindtap="handleToggle">{{item.is_active ? '下架' : '上架'}}</button>
+            <button data-id="{{item._id}}" data-stock="{{item.stock}}" data-price="{{item.sweet_value}}" bindtap="handleQuickStock">库存+1</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{showForm}}" class="mask">
+    <view class="panel card">
+      <view class="panel-title">{{form.dishId ? '编辑菜品' : '新增菜品'}}</view>
+      <picker range="{{categories}}" range-key="name" bindchange="handleCategoryChange">
+        <view class="input">分类：{{selectedCategoryName || "请选择分类"}}</view>
+      </picker>
+      <input class="input" placeholder="菜品名" value="{{form.name}}" data-field="name" bindinput="handleInput" />
+      <input class="input" placeholder="口味，例如 微辣 / 清淡" value="{{form.taste}}" data-field="taste" bindinput="handleInput" />
+      <input class="input" type="number" placeholder="甜蜜值" value="{{form.sweet_value}}" data-field="sweet_value" bindinput="handleInput" />
+      <input class="input" type="number" placeholder="库存" value="{{form.stock}}" data-field="stock" bindinput="handleInput" />
+      <textarea class="textarea" placeholder="菜品描述" value="{{form.description}}" data-field="description" bindinput="handleInput"></textarea>
+      <view class="upload-row">
+        <button bindtap="handlePickImage">上传图片</button>
+        <text class="file">{{form.image_url ? '已上传' : '未上传'}}</text>
+      </view>
+      <image wx:if="{{form.image_url}}" class="preview-image" src="{{form.image_url}}" mode="aspectFill"></image>
+      <view class="switch-row">
+        <text>立即上架</text>
+        <switch checked="{{form.is_active}}" bindchange="handleStatusChange" />
+      </view>
+      <view class="panel-actions">
+        <button bindtap="closeForm">取消</button>
+        <button class="save" loading="{{saving}}" bindtap="handleSave">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

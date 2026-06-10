@@ -1,0 +1,6 @@
+.redirect-page {
+  padding: 160rpx 40rpx;
+  text-align: center;
+  color: #b7a6ad;
+  font-size: 30rpx;
+}

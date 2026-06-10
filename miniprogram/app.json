@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/auth/login/index",
+    "pages/role/select/index",
+    "pages/table/manage/index",
+    "pages/table/join/index",
+    "pages/order/detail/index",
+    "pages/chef/dishes/index",
+    "pages/user/home/index",
+    "pages/user/cart/index",
+    "pages/user/profile/index"
+  ],
+  "window": {
+    "backgroundColor": "#fff7ef",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff7ef",
+    "navigationBarTitleText": "家庭小饭桌",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#88654b",
+    "selectedColor": "#d96c3f",
+    "borderStyle": "white",
+    "backgroundColor": "#fffdf8",
+    "list": [
+      {
+        "pagePath": "pages/user/home/index",
+        "text": "菜单"
+      },
+      {
+        "pagePath": "pages/user/cart/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/user/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

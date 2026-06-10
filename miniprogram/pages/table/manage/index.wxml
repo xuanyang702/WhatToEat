@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="hero card">
+    <view class="title">我的小饭桌</view>
+    <view class="desc">创建后即可把口令发给家人。只有加入这张小饭桌的人，才能看到你在菜单里上传的菜品。</view>
+    <block wx:if="{{table}}">
+      <view class="code-label">当前加入口令</view>
+      <view class="code">{{table.join_code}}</view>
+      <view class="meta">最多 {{table.max_members}} 人加入 · 已上传的菜品会自动对这张桌生效</view>
+      <button class="secondary" bindtap="handleCopyCode">复制口令</button>
+    </block>
+    <block wx:else>
+      <button class="primary" loading="{{loading}}" bindtap="handleCreateTable">创建小饭桌</button>
+    </block>
+  </view>
+  <button class="ghost" bindtap="handleGoHome">返回首页</button>
+</view>

@@ -1,0 +1,111 @@
+<view class="page sweet-page">
+  <view class="sweet-header">
+    <view class="sweet-title">{{isKeeper ? '我的菜单' : (hasTable ? '今日菜单' : '菜单')}}</view>
+    <view class="sweet-subtitle">{{isKeeper ? '按分类预览你已上传的菜品，管理入口保留在顶部。' : (hasTable ? (keeperProfile ? keeperProfile.nickname + ' 的小饭桌菜单' : '左侧切换分类，右侧查看今天可以点的菜') : '先加入小饭桌，再按分类浏览菜单')}}</view>
+  </view>
+
+  <view wx:if="{{isKeeper}}" class="keeper-actions">
+    <button class="primary" bindtap="handleGoKeeperManage">菜品管理</button>
+    <button class="secondary" bindtap="handleGoTableManage">管理小饭桌</button>
+  </view>
+
+  <view wx:if="{{isKeeper}}" class="keeper-tip card">
+    <view class="keeper-tip-title">使用顺序</view>
+    <view class="keeper-tip-desc">先在“菜品管理”上传菜品，再去“管理小饭桌”创建口令。家人加入后，就能在菜单页看到你上传的图片和菜品介绍。</view>
+  </view>
+
+  <view wx:elif="{{!hasTable}}" class="guest-actions">
+    <button class="primary" bindtap="handleGoJoinTable">加入小饭桌</button>
+  </view>
+
+  <view class="sweet-search">
+    <input class="sweet-search-input" placeholder="搜索菜名、口味或描述" value="{{keyword}}" bindinput="handleSearchInput" />
+    <button wx:if="{{keyword}}" class="sweet-search-clear" bindtap="handleClearSearch">清空</button>
+  </view>
+
+  <view class="sweet-layout">
+    <view class="sweet-sidebar {{!hasTable && !isKeeper ? 'disabled' : ''}}">
+      <block wx:for="{{categories}}" wx:key="_id">
+        <view class="sweet-cate {{activeCateId===item._id ? 'active' : ''}} {{!hasTable && !isKeeper ? 'disabled' : ''}}" data-id="{{item._id}}" bindtap="handleCategoryTap">
+          <text class="sweet-cate-icon">{{item.icon}}</text>
+          <text class="sweet-cate-name">{{item.name}}</text>
+          <text class="sweet-cate-count">{{item.count}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view class="sweet-content">
+      <view wx:if="{{loading}}" class="empty">正在加载菜单...</view>
+      <view wx:elif="{{filteredList.length===0}}" class="empty-state sweet-empty">
+        <view class="empty-title">{{keyword ? '没有找到匹配的菜品' : (emptyTitle || '暂时还没有内容')}}</view>
+        <view class="empty-desc">{{keyword ? '试试换个关键词，或者点左侧“全部”查看完整菜单。' : (emptyDesc || '稍后再来看看吧。')}}</view>
+        <button wx:if="{{isKeeper}}" class="ghost" bindtap="handleGoKeeperManage">去上传菜品</button>
+        <button wx:elif="{{!hasTable}}" class="ghost" bindtap="handleGoJoinTable">去加入小饭桌</button>
+      </view>
+      <view wx:else class="sweet-dish-list">
+        <block wx:for="{{filteredList}}" wx:key="_id">
+          <view class="sweet-dish-card">
+            <image class="sweet-cover" src="{{item.image_url || '/assets/images/rice.png'}}" mode="aspectFill" data-src="{{item.image_url || '/assets/images/rice.png'}}" bindtap="handlePreviewImage"></image>
+            <view class="sweet-dish-body">
+                <view class="sweet-card-head">
+                  <view class="sweet-name">{{item.name}}</view>
+                  <view class="sweet-status">{{isKeeper ? (item.is_active ? '上架中' : '待上架') : (item.is_active ? '已上架' : '未上架')}}</view>
+                </view>
+              <view class="sweet-desc">{{item.description || item.taste || '今天的招牌好味道。'}}</view>
+              <view class="sweet-meta">甜蜜值</view>
+              <view class="sweet-value">{{item.sweet_value}}</view>
+              <button wx:if="{{!isKeeper && hasTable}}" class="sweet-add" data-id="{{item._id}}" bindtap="handleAddDish">加入订单</button>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!isKeeper && hasTable}}" class="cart-drawer {{cartExpanded ? 'expanded' : ''}}">
+    <view class="cart-summary" bindtap="handleToggleCart">
+      <view class="cart-summary-left">
+        <view class="cart-handle"></view>
+        <view>
+          <view class="cart-title">当前餐单</view>
+          <view class="cart-summary-text">{{cart.length ? '已选 ' + cart.length + ' 道菜' : '还没有加入菜品'}}</view>
+        </view>
+      </view>
+      <view class="cart-summary-right">
+        <view class="sweet-total">{{totalSweet}} 甜蜜值</view>
+        <view class="cart-arrow">{{cartExpanded ? '收起' : '展开'}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{cartExpanded}}" class="cart card">
+      <view class="cart-header">
+        <view class="cart-title">当前餐单</view>
+        <view class="sweet-total">{{totalSweet}} 甜蜜值</view>
+      </view>
+      <view wx:if="{{cart.length===0}}" class="empty small">还没有加入菜品。</view>
+      <block wx:for="{{cart}}" wx:key="dish_id">
+        <view class="cart-row">
+          <view class="cart-info">
+            <view class="cart-name">{{item.name}}</view>
+            <view class="cart-price">{{item.sweet_value}} x {{item.quantity}}</view>
+          </view>
+          <view class="stepper">
+            <button data-id="{{item.dish_id}}" data-delta="-1" bindtap="handleStepCart">-</button>
+            <text>{{item.quantity}}</text>
+            <button data-id="{{item.dish_id}}" data-delta="1" bindtap="handleStepCart">+</button>
+          </view>
+        </view>
+        <input class="item-note" placeholder="这道菜的备注（可选）" value="{{item.item_note}}" data-id="{{item.dish_id}}" bindinput="handleItemNote" />
+      </block>
+      <textarea class="note" placeholder="给饲养员的整单备注，例如少辣、早点开饭" value="{{note}}" bindinput="handleNoteInput"></textarea>
+      <button class="submit" loading="{{submitLoading}}" bindtap="handleSubmitOrder">提交订单 · {{totalSweet}} 甜蜜值</button>
+    </view>
+  </view>
+
+  <view wx:if="{{previewVisible}}" class="preview-mask" bindtap="handleClosePreview">
+    <view class="preview-panel" catchtap="noop">
+      <button class="preview-close" bindtap="handleClosePreview">×</button>
+      <image class="preview-image" src="{{previewImage}}" mode="aspectFit"></image>
+    </view>
+  </view>
+</view>

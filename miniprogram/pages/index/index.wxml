@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="hero card">
+    <view class="badge">家庭小饭桌</view>
+    <view class="title">正在摆好今日餐桌</view>
+    <view class="desc">云端同步菜单、成员与订单，请稍候片刻。</view>
+  </view>
+</view>

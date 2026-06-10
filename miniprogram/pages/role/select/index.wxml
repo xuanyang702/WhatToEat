@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="intro">
+    <view class="title">请选择你的餐桌身份</view>
+    <view class="desc">饲养员负责管理菜单与订单，猪猪通过口令加入固定小饭桌进行点餐。</view>
+  </view>
+  <view class="cards">
+    <view class="role-card card">
+      <view class="icon">👩‍🍳</view>
+      <view class="name">成为饲养员</view>
+      <view class="copy">创建小饭桌、发布菜品、处理家庭成员订单。</view>
+      <button class="action keeper" loading="{{loadingRole==='keeper'}}" disabled="{{loading}}" data-role="keeper" bindtap="handleChooseRole">我来掌勺</button>
+    </view>
+    <view class="role-card card">
+      <view class="icon">🐷</view>
+      <view class="name">加入成为猪猪</view>
+      <view class="copy">输入小饭桌口令，浏览菜单、加入购物车并提交订单。</view>
+      <button class="action pig" loading="{{loadingRole==='pig'}}" disabled="{{loading}}" data-role="pig" bindtap="handleChooseRole">我要点餐</button>
+    </view>
+  </view>
+</view>

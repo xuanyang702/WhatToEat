@@ -1,0 +1,27 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="empty">正在加载订单详情...</view>
+  <view wx:elif="{{!order}}" class="empty">没有找到对应订单。</view>
+  <view wx:else>
+    <view class="hero card">
+      <view class="code">{{order._id}}</view>
+      <view class="status">{{statusText}}</view>
+      <view class="meta">创建时间：{{order.created_at}}</view>
+      <view class="meta">更新时间：{{order.updated_at}}</view>
+      <view class="meta" wx:if="{{order.note}}">整单备注：{{order.note}}</view>
+      <view class="total">总计 {{order.total_sweet}} 甜蜜值</view>
+    </view>
+    <view class="list card">
+      <view class="section-title">菜品明细</view>
+      <block wx:for="{{order.items}}" wx:key="_id">
+        <view class="item-row">
+          <view>
+            <view class="item-name">{{item.dish_name || item.dish_id}}</view>
+            <view class="item-note" wx:if="{{item.item_note}}">备注：{{item.item_note}}</view>
+          </view>
+          <view class="item-price">{{item.quantity}} x {{item.sweet_value}}</view>
+        </view>
+      </block>
+    </view>
+    <button class="back" bindtap="handleBack">返回订单列表</button>
+  </view>
+</view>

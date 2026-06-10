@@ -1,0 +1,59 @@
+.page {
+  min-height: 100vh;
+  padding: 40rpx 28rpx 48rpx;
+}
+
+.intro {
+  padding: 24rpx 12rpx 36rpx;
+}
+
+.title {
+  font-size: 46rpx;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 16rpx;
+  color: #7b685c;
+  line-height: 1.8;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.role-card {
+  padding: 36rpx;
+}
+
+.icon {
+  font-size: 60rpx;
+}
+
+.name {
+  margin-top: 14rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.copy {
+  margin-top: 14rpx;
+  color: #7f6756;
+  line-height: 1.7;
+}
+
+.action {
+  margin-top: 28rpx;
+  color: #fff;
+  border: 0;
+}
+
+.keeper {
+  background: #d56a3d;
+}
+
+.pig {
+  background: #ec8d59;
+}

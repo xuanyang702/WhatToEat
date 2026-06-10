@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="hero card">
+    <image class="avatar" src="{{userProfile && userProfile.avatarUrl ? userProfile.avatarUrl : '/assets/images/rice.png'}}" mode="aspectFill"></image>
+    <view class="name">{{userProfile ? userProfile.nickname : '未登录用户'}}</view>
+    <view class="role">{{userProfile && userProfile.role === 'keeper' ? '饲养员' : userProfile && userProfile.role === 'pig' ? '猪猪' : '未选择身份'}}</view>
+    <view class="role-tip">{{roleTip}}</view>
+  </view>
+
+  <view class="cell-group card">
+    <view class="cell">
+      <text>当前小饭桌</text>
+      <text>{{currentTable ? currentTable.join_code : (userProfile && userProfile.role === 'keeper' ? '未创建' : '未加入')}}</text>
+    </view>
+    <view class="cell muted">
+      <text>当前状态</text>
+      <text>{{tableStatus}}</text>
+    </view>
+    <view class="cell" wx:if="{{keeperProfile}}">
+      <text>饲养员</text>
+      <text>{{keeperProfile.nickname}}</text>
+    </view>
+    <button class="cell action" bindtap="handleTableAction">{{userProfile && userProfile.role === 'keeper' ? '管理小饭桌' : '加入小饭桌'}}</button>
+    <button wx:if="{{userProfile && userProfile.role === 'keeper'}}" class="cell action" bindtap="handleDishManage">菜品管理</button>
+    <button class="cell danger" bindtap="handleSwitchRole">切换身份</button>
+  </view>
+</view>

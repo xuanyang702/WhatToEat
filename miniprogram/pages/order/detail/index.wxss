@@ -1,0 +1,63 @@
+.page {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 36rpx;
+}
+
+.hero,
+.list {
+  padding: 30rpx;
+}
+
+.code,
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.status {
+  margin-top: 12rpx;
+  color: #cc6137;
+  font-size: 28rpx;
+}
+
+.meta,
+.item-note {
+  margin-top: 12rpx;
+  color: #856e61;
+}
+
+.total {
+  margin-top: 24rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.list {
+  margin-top: 20rpx;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0e4d6;
+}
+
+.item-name,
+.item-price {
+  font-size: 28rpx;
+}
+
+.back {
+  margin-top: 24rpx;
+  background: #d96c3f;
+  color: #fff;
+  border: 0;
+}
+
+.empty {
+  padding: 120rpx 20rpx;
+  text-align: center;
+  color: #8f7768;
+}

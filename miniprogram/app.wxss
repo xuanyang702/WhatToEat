@@ -1,0 +1,15 @@
+page {
+  background: linear-gradient(180deg, #fff7ef 0%, #fffdf8 100%);
+  color: #4e3a2d;
+  font-family: sans-serif;
+}
+
+button {
+  border-radius: 999rpx;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28rpx;
+  box-shadow: 0 16rpx 40rpx rgba(119, 75, 41, 0.08);
+}

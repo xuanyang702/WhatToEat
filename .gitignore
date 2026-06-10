@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+miniprogram/node_modules/
+miniprogram/miniprogram_npm/
+
+# WeChat DevTools local/private settings
+project.private.config.json
+
+# Logs and local environment files
+*.log
+.env
+.env.*

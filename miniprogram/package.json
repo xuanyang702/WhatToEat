@@ -1,0 +1,19 @@
+{
+  "name": "family-table-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo '请在微信开发者工具中执行“构建 npm”'"
+  },
+  "dependencies": {
+    "@vant/weapp": "^1.10.23",
+    "dayjs": "^1.11.10",
+    "mobx-miniprogram": "^4.0.0",
+    "mobx-miniprogram-bindings": "^2.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "miniprogram-api-typings": "^4.1.0",
+    "typescript": "^5.9.3"
+  }
+}

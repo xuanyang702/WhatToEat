@@ -1,0 +1,40 @@
+.page {
+  min-height: 100vh;
+  padding: 56rpx 36rpx;
+  display: flex;
+  align-items: center;
+}
+
+.panel {
+  width: 100%;
+  padding: 56rpx 42rpx;
+  background: linear-gradient(160deg, #fff8ef 0%, #ffffff 70%);
+}
+
+.eyebrow {
+  color: #cf7f42;
+  font-size: 26rpx;
+  letter-spacing: 4rpx;
+}
+
+.title {
+  margin-top: 20rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+}
+
+.desc {
+  margin-top: 20rpx;
+  color: #7d675a;
+  line-height: 1.8;
+}
+
+.login-btn {
+  margin-top: 48rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  background: linear-gradient(135deg, #e28b49 0%, #d45b3f 100%);
+  color: #fff;
+  font-size: 30rpx;
+  border: 0;
+}

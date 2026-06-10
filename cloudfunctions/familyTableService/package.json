@@ -1,0 +1,12 @@
+{
+  "name": "familyTableService",
+  "version": "1.0.0",
+  "description": "家庭小饭桌云函数",
+  "main": "index.js",
+  "scripts": {
+    "deploy": ""
+  },
+  "dependencies": {
+    "wx-server-sdk": "^3.0.1"
+  }
+}
